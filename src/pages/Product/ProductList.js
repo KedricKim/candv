@@ -10,15 +10,22 @@ const ProductList = () => {
   const target = params.get("target");
 
   const [data, setData] = useState();
+  const [hasFaq, setHasFaq] = useState(false);
+  const [faqError, setFaqError] = useState("");
 
   useEffect(() => {
+    let active = true;
     const fetchData = async () => {
+      setData(undefined);
+      setHasFaq(false);
+      setFaqError("");
       const { data: product, error } = await supabase
         .from("product_list")
         .select()
         .eq("type", target)
         .single();
 
+      if (!active) return;
       if (error) {
         console.error("데이터 가져오기 오류:", error);
       } else {
@@ -26,8 +33,26 @@ const ProductList = () => {
       }
     };
 
+    const fetchFaq = async () => {
+      const [list, questions] = await Promise.all([
+        supabase.from("faq_list").select("id").eq("type", target).limit(1),
+        supabase.from("product_faq").select("id").eq("type", target).limit(1),
+      ]);
+      if (!active) return;
+      if (list.error || questions.error) {
+        console.error("FAQ 조회 오류:", list.error || questions.error);
+        setFaqError("FAQ 정보를 불러오지 못했습니다.");
+        return;
+      }
+      setHasFaq(list.data.length > 0 && questions.data.length > 0);
+    };
+
     fetchData();
-  }, []);
+    if (target) fetchFaq();
+    return () => {
+      active = false;
+    };
+  }, [target]);
 
   return (
     <>
@@ -58,6 +83,25 @@ const ProductList = () => {
             <tr className="!text-left whitespace-pre-line">
               <td colSpan="4">{data?.description}</td>
             </tr>
+            {hasFaq && data && (
+              <tr className="!text-left">
+                <td colSpan="4" className="pt-3">
+                  {"->"}{" "}
+                  <Link
+                    to={`/product/faq?target=${encodeURIComponent(target)}`}
+                  >
+                    {data.name} 자주 묻는 질문
+                  </Link>
+                </td>
+              </tr>
+            )}
+            {faqError && (
+              <tr className="!text-left">
+                <td colSpan="4" className="pt-3 text-red-600" role="alert">
+                  {faqError}
+                </td>
+              </tr>
+            )}
             {data?.content.length > 0 &&
               data?.content.map((section, index) => (
                 <React.Fragment key={index}>
@@ -131,7 +175,7 @@ const ProductList = () => {
                               </table>
                             </td>
                           ))}
-                        </tr>
+                        </tr>,
                       );
                     }
                     return rows;

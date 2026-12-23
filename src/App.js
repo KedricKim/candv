@@ -10,12 +10,15 @@ import Estimate from "./pages/Estimate";
 import ProductDetail from "./pages/Product/ProductDetail";
 import Video from "./pages/Video";
 import ProductList from "./pages/Product/ProductList";
+import ProductFaq from "./pages/Product/ProductFaq";
 import NoLayout from "./layout/NoLayout";
 import Login from "./pages/Login";
 import AdminLayout from "./pages/Admin/AdminLayout";
 import AdminDashboard from "./pages/Admin/AdminDashboard";
 import AdminProductDetail from "./pages/Admin/ProductDetail";
 import ProductDetailEdit from "./pages/Admin/ProductDetail/ProductDetailEdit";
+import FaqList from "./pages/Admin/Faq/FaqList";
+import FaqEdit from "./pages/Admin/Faq/FaqEdit";
 import AdminRoute from "./pages/Admin/AdminRoute";
 import SEOMetaTag from "./SEOMetaTag";
 
@@ -30,6 +33,8 @@ const App = () => {
             <Route index element={<AdminDashboard />} />
             <Route path="product-detail" element={<AdminProductDetail />} />
             <Route path="product-detail-edit/:name" element={<ProductDetailEdit />} />
+            <Route path="faq" element={<FaqList />} />
+            <Route path="faq/:type" element={<FaqEdit />} />
           </Route>
         </Route>
       </Route>
@@ -50,6 +55,7 @@ const App = () => {
         <Route path="/about" element={<About />} />
         <Route path="/product" element={<Product />} />
         <Route path="/product/list" element={<ProductList />} />
+        <Route path="/product/faq" element={<ProductFaq />} />
         <Route
           path="/product/detail/:productName"
           element={<ProductDetail />}

@@ -9,6 +9,7 @@ const MENU_LIST = [
     label: "제품 상세 관리",
     path: "/admin/product-detail",
   },
+  { key: "faq", label: "FAQ 관리", path: "/admin/faq" },
 ];
 
 const AdminLayout = () => {
