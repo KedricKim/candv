@@ -83,6 +83,23 @@ const ProductList = () => {
             <tr className="!text-left whitespace-pre-line">
               <td colSpan="4">{data?.description}</td>
             </tr>
+            {hasFaq && data && (
+              <tr className="!text-left">
+                <td colSpan="4" className="pt-4 pb-2">
+                  <Link
+                    to={`/product/faq?target=${encodeURIComponent(target)}`}
+                    className="sticky left-4 flex w-full max-w-[calc(100vw-2rem)] items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 transition-colors hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  >
+                    <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-lg font-bold text-white">?</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-bold">{data.name} 자주 묻는 질문</span>
+                      <span className="block text-sm text-blue-700">궁금한 내용을 확인해 보세요.</span>
+                    </span>
+                    <span aria-hidden="true" className="text-xl">→</span>
+                  </Link>
+                </td>
+              </tr>
+            )}
             {faqError && (
               <tr className="!text-left">
                 <td colSpan="4" className="pt-3 text-red-600" role="alert">
@@ -177,18 +194,6 @@ const ProductList = () => {
           </tbody>
         </table>
       </div>
-      {hasFaq && data && (
-        <Link
-          to={`/product/faq?target=${encodeURIComponent(target)}`}
-          aria-label={`${data.name} 자주 묻는 질문`}
-          className="fixed bottom-9 right-4 z-50 flex items-center gap-2 rounded-full border border-blue-600 bg-blue-600 px-4 py-3 font-bold text-white shadow-lg transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 xl:bottom-auto xl:right-6 xl:top-[160px] xl:w-52 xl:rounded-2xl xl:border-blue-200 xl:bg-white xl:px-4 xl:py-4 xl:text-blue-700 xl:hover:bg-blue-50"
-        >
-          <span aria-hidden="true" className="text-lg">?</span>
-          <span className="xl:hidden">FAQ</span>
-          <span className="hidden flex-1 xl:block">{data.name} 자주 묻는 질문</span>
-          <span aria-hidden="true">→</span>
-        </Link>
-      )}
     </>
   );
 };
