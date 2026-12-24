@@ -98,7 +98,10 @@ const show = (path, route, element) => render(<MemoryRouter initialEntries={[pat
 
 test("제품 목록에서 FAQ가 있는 제품군만 링크를 표시한다", async () => {
   const { unmount } = show("/product/list?target=prod1", "/product/list", <ProductList />);
-  expect(await screen.findByRole("link", { name: "유속계 자주 묻는 질문" })).toHaveAttribute("href", "/product/faq?target=prod1");
+  const faqLink = await screen.findByRole("link", { name: "유속계 자주 묻는 질문" });
+  expect(faqLink).toHaveAttribute("href", "/product/faq?target=prod1");
+  expect(faqLink.closest("table")).toBeNull();
+  expect(faqLink).toHaveClass("fixed", "bottom-9", "xl:top-[160px]");
   unmount();
   show("/product/list?target=prod3", "/product/list", <ProductList />);
   await screen.findByText("압력계");
